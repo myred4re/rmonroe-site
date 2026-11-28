@@ -144,20 +144,34 @@
     });
   }
 
+  const MILESTONES = {
+    2017: {
+      label: "April 2017",
+      text: "About 12 weeks old, Baci flew from Poland to Germany, stayed overnight in a crate at the airport, then flew on to JFK, where the Monroes picked her up.",
+    },
+    2026: {
+      label: "June 2026",
+      text: "She suddenly fell ill and into a coma. The team at Red Bank Veterinary Hospital, with Dr. Eric Glass, treated her, and she was released two days later. She is still on medication and monthly cytosar injections, and it is like nothing ever happened.",
+    },
+  };
+
   function renderTimeline(photos) {
     const section = $("years");
     const root = $("timeline");
     const dated = realPhotos(photos).filter((p) => p.capture_date);
-    if (!dated.length) {
-      section.hidden = true;
-      return;
-    }
     const byYear = new Map();
     dated.forEach((p) => {
       const year = String(p.capture_date).slice(0, 4);
       if (!byYear.has(year)) byYear.set(year, []);
       byYear.get(year).push(p);
     });
+    Object.keys(MILESTONES).forEach((year) => {
+      if (!byYear.has(year)) byYear.set(year, []);
+    });
+    if (!byYear.size) {
+      section.hidden = true;
+      return;
+    }
     const years = [...byYear.keys()].sort();
     root.innerHTML = "";
     years.forEach((year) => {
@@ -165,23 +179,39 @@
       block.className = "timeline-year";
       const heading = document.createElement("h3");
       heading.textContent = year;
-      const row = document.createElement("div");
-      row.className = "timeline-row";
-      byYear.get(year).forEach((photo) => {
-        const index = realPhotos(photos).indexOf(photo);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "gallery-item";
-        btn.setAttribute("aria-label", photo.alt || `Baci, ${year}`);
-        const img = document.createElement("img");
-        img.src = photo.thumb || photo.src;
-        img.alt = "";
-        img.loading = "lazy";
-        btn.append(img);
-        btn.addEventListener("click", () => openLightbox(Math.max(0, index)));
-        row.append(btn);
-      });
-      block.append(heading, row);
+      block.append(heading);
+      const milestone = MILESTONES[year];
+      if (milestone) {
+        const note = document.createElement("aside");
+        note.className = "timeline-milestone";
+        const kicker = document.createElement("p");
+        kicker.className = "eyebrow";
+        kicker.textContent = milestone.label;
+        const body = document.createElement("p");
+        body.textContent = milestone.text;
+        note.append(kicker, body);
+        block.append(note);
+      }
+      const yearPhotos = byYear.get(year);
+      if (yearPhotos.length) {
+        const row = document.createElement("div");
+        row.className = "timeline-row";
+        yearPhotos.forEach((photo) => {
+          const index = realPhotos(photos).indexOf(photo);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gallery-item";
+          btn.setAttribute("aria-label", photo.alt || `Baci, ${year}`);
+          const img = document.createElement("img");
+          img.src = photo.thumb || photo.src;
+          img.alt = "";
+          img.loading = "lazy";
+          btn.append(img);
+          btn.addEventListener("click", () => openLightbox(Math.max(0, index)));
+          row.append(btn);
+        });
+        block.append(row);
+      }
       root.append(block);
     });
     section.hidden = false;
