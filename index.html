@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baci</title>
+  <meta name="description" content="A little home on the web for Baci.">
+  <meta name="theme-color" content="#2a221c">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#today">Baci</a>
+      <nav aria-label="Primary">
+        <a href="#today">Today</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#years">Years</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="today" aria-labelledby="hero-name">
+      <div class="hero-media">
+        <img id="hero-image" src="images/web/album-cover-preview.jpg" alt="Baci" width="1600" height="1064">
+        <div class="hero-shade" aria-hidden="true"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span id="hero-date"></span> · <span id="hero-kicker">Baci of the day</span></p>
+        <h1 id="hero-name">Baci</h1>
+        <p class="hero-sub" id="hero-sub">A good dog, and a great face to start the morning with.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="section" id="gallery" aria-labelledby="gallery-heading">
+        <div class="section-head">
+          <p class="eyebrow">The album</p>
+          <h2 id="gallery-heading">Gallery</h2>
+          <p class="section-note" id="gallery-note">A growing collection of Baci, one photograph at a time.</p>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+        <p id="gallery-empty" class="empty-note" hidden>
+          The full album isn’t on the site yet. Once it is, every photograph will appear here, and a new one will take the top spot each morning.
+        </p>
+      </section>
+
+      <section class="section about-section" id="about" aria-labelledby="about-heading">
+        <div class="section-head">
+          <p class="eyebrow">A short introduction</p>
+          <h2 id="about-heading">About Baci</h2>
+        </div>
+        <article class="card about-card">
+          <p class="about-lead">
+            She came to us with another name — <em>Ran</em> — and became Baci. She’s a girl, and this page is hers.
+          </p>
+          <dl class="about-facts">
+            <div>
+              <dt>Name</dt>
+              <dd>Baci</dd>
+            </div>
+            <div>
+              <dt>Formerly</dt>
+              <dd>Ran, before we adopted her</dd>
+            </div>
+            <div>
+              <dt>Breed</dt>
+              <dd class="placeholder">(tell me!)</dd>
+            </div>
+            <div>
+              <dt>Age</dt>
+              <dd class="placeholder">(tell me!)</dd>
+            </div>
+            <div>
+              <dt>Birthday</dt>
+              <dd class="placeholder">(tell me!)</dd>
+            </div>
+            <div>
+              <dt>Favorite toys</dt>
+              <dd class="placeholder">(tell me!)</dd>
+            </div>
+            <div>
+              <dt>Nicknames</dt>
+              <dd class="placeholder">(tell me!)</dd>
+            </div>
+          </dl>
+          <p class="about-foot">The lines marked “tell me” are waiting for a few details whenever you’re ready.</p>
+        </article>
+      </section>
+
+      <section class="section" id="years" aria-labelledby="years-heading" hidden>
+        <div class="section-head">
+          <p class="eyebrow">A walk through time</p>
+          <h2 id="years-heading">Baci through the years</h2>
+          <p class="section-note">Photographs grouped by the year they were taken, when the camera recorded a date.</p>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">rmonroe.com</p>
+      <p class="footer-meta">The photograph at the top changes each day (America/New_York). This is a family site for Baci.</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photograph">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">Close</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photograph">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-image" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photograph">›</button>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
